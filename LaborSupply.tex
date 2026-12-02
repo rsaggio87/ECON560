@@ -1,0 +1,658 @@
+\documentclass[blue]{beamer}
+\usetheme{Madrid}
+%\setbeamertemplate{footline}{Chris Walters (MIT)}
+\usenavigationsymbolstemplate{}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{}
+\usepackage{graphicx}
+\usepackage{listings}
+\usepackage{graphics}
+\usepackage{multirow}
+\usepackage{xkeyval}
+\usepackage{verbatim}
+\usepackage{amsmath, amsthm, amssymb}
+\usepackage{pdfpages}
+\usepackage{xcolor}
+\newsavebox\MBox
+\newcommand\Cline[2][red]{{\sbox\MBox{$#2$}%
+  \rlap{\usebox\MBox}\color{#1}\rule[-1.2\dp\MBox]{\wd\MBox}{0.75pt}}}
+\newcommand{\Perp}{\perp \! \! \! \perp}
+
+
+\makeatletter
+\makeatother
+
+\title{Labor Supply}
+\author[]{Raffaele Saggio}
+\institute{\small{Econ 560}}
+
+\AtBeginSection[]{
+    \begin{frame}{Outline}
+        \tableofcontents[currentsection]
+    \end{frame}
+}
+
+\begin{document}
+
+{
+\thispagestyle{empty}
+\setbeamertemplate{footline}{}
+\frame{\titlepage}
+}
+
+\begin{frame}[plain]{}
+\centering
+\includegraphics[scale=0.4]{aux/ta_LS.pdf}
+\end{frame}
+
+\begin{frame}[plain]{Background}
+
+\begin{itemize}
+\item Labor supply literature: the study of how many hours of work an individual supplies in the labor market.
+\medskip
+\item This is usually taught as an application of classic microeconomic /
+consumer choice theory $\rightarrow$ Neo-classical labor supply theory (Robbins, 1930; Hicks 1946; Lewis 1956).
+\medskip
+\begin{itemize}
+\item Restrictions on how behavior responds to changes in prices and income
+\item Welfare theoretic framework for valuing such changes (equivalent /
+compensating variation)
+\item Links nicely with econometric models of selection (as we have seen in last class) + revealed preferences analysis.
+\item Obvious flaws, part of your job is going to be to identify what these are!
+\end{itemize}
+\end{itemize}
+\bigskip{}
+\end{frame}
+
+
+\section{Facts}
+\begin{frame}[plain]{}
+\centering
+\includegraphics[scale=0.25]{aux/saez0.pdf}
+\end{frame}
+
+\begin{frame}[plain]{}
+\centering
+\includegraphics[scale=0.3]{aux/saez1.pdf}
+\end{frame}
+
+\begin{frame}[plain]{}
+\centering
+\includegraphics[scale=0.3]{aux/saez2.pdf}
+\end{frame}
+
+\begin{frame}[plain]{}
+\centering
+\includegraphics[scale=0.3]{aux/saez3.pdf}
+\end{frame}
+
+\begin{frame}[plain]{Aguiar-Hurst (2008, QJE): Trends in work}
+\pause
+\includegraphics[scale=0.55]{aux/aguiar0}
+\end{frame}
+
+
+\begin{frame}[plain]{Aguiar-Hurst (2008, QJE): Trends in work}
+
+\includegraphics[bb=0bp 448bp 494bp 787bp,clip,scale=0.55]{aux/AH_tab2}
+\end{frame}
+
+\begin{frame}[plain]{The rise of leisure}
+
+\begin{center}
+\includegraphics[scale=0.45]{aux/AH_tab3}
+\par\end{center}
+
+\end{frame}
+
+\begin{frame}[plain]{What is leisure?}
+
+\includegraphics[scale=0.3]{aux/AH_fig1}
+\end{frame}
+
+\begin{frame}[plain]{Leisure inequality}
+
+\includegraphics[scale=0.5]{aux/AH_fig2}
+\end{frame}
+
+\begin{frame}[plain]{What about recessions?}
+
+\includegraphics[scale=0.5]{aux/aguiar.pdf}
+\end{frame}
+
+\begin{frame}[plain]{Leisure inequality (in the world)}
+
+\includegraphics[scale=0.32]{aux/world}
+\end{frame}
+
+
+
+
+\section{Review of Consumer Theory}
+\begin{frame}[plain]{Review of Consumer Theory}
+
+\begin{itemize}
+\item Twice differentiable utility fn $u\left(x\right)$ over consumption
+vector $x$
+\item Price vector $p$; Income given by $I$
+\item (Marshallian)-Demand is 
+\[
+x\left(p,I\right)=\arg\max_{x\in X}u\left(x\right)\mbox{ \ensuremath{s.t.} \ensuremath{px\leq I}}
+\]
+\item FOCs
+\[
+\nabla_{x}u\left(x\right)=\lambda p
+\]
+\[
+px=I
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Taking a walk down memory lane...}
+
+\begin{itemize}
+\item What is this?
+\[
+e\left(p,u\right)=\min px\mbox{ s.t. \ensuremath{u\left(x\right)\geq u}}
+\]
+\pause
+\item What is this?
+\[
+h\left(p,u\right)=\arg\min_{x\in X}px\mbox{ \ensuremath{\mbox{s.t. \ensuremath{u\left(x\right)\geq u}}}}
+\]
+\pause
+\item Why this holds? What is this property called?
+\[
+h\left(p,u\right)=\nabla_{p}e\left(p,u\right)
+\]
+\pause
+\item What is this?
+\[
+v\left(p,I\right)=\max_{x\in X}u\left(x\right)\mbox{ \ensuremath{s.t.} \ensuremath{px\leq I}}
+\]
+\pause
+\item Why this holds? What is this property called?
+\[
+x\left(p,I\right)=-\frac{v_{p}\left(p,I\right)}{v_{I}\left(p,I\right)}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Zero to Slutsky}
+
+\[
+h\left(p,u\right)=x\left(p,e\left(p,u\right)\right)
+\]
+
+\begin{itemize}
+\item Effect of change in price of good $j$ on compensated demand for good
+$i$:
+\begin{eqnarray*}
+\frac{\partial h_{i}\left(p^{0},u^{0}\right)}{\partial p_{j}} & = & \frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial p_{j}}+\frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial I^{0}}\frac{\partial e\left(p^{0},u^{0}\right)}{\partial p_{j}}\\
+ & = & \frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial p_{j}}+\frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial I^{0}}x_{j}\left(p^{0},I^{0}\right)
+\end{eqnarray*}
+\item Slutsky matrix $S$ is composed of terms 
+\[
+S_{ij}=\frac{\partial h_{i}\left(p^{0},u^{0}\right)}{\partial p_{j}}=\frac{\partial^{2}e\left(p^{0},u^{0}\right)}{\partial p_{i}\partial p_{j}}
+\]
+\item S is \textit{symmetric} and \textit{negative semi-definite}
+
+\begin{itemize}
+\item Multivariate generalization of notion that ``(compensated) demand
+slopes down''.
+\item Derivations above show that Slutsky matrix can be pinned down just from knowing marshellian demand.
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Income / substitution effects}
+
+\begin{itemize}
+\item Rearrange terms to get Slutsky decomposition:
+\[
+\underbrace{\frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial p_{j}}}_{\mbox{Uncompensated}}=\underbrace{\frac{\partial h_{i}\left(p^{0},u^{0}\right)}{\partial p_{j}}}_{\mbox{Substitution effect}}-\underbrace{\frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial I^{0}}x_{j}\left(p^{0},I^{0}\right)}_{\mbox{Income effect}}
+\]
+\item Elasticity version:
+\[
+\eta_{ij}^{u}=\eta_{ij}^{c}-s_{j}\eta_{i}^{I}
+\]
+ {\footnotesize\textit{
+\[
+\eta_{ij}^{u}=\frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial p_{j}}\frac{p_{j}}{x_{i}\left(p^{0},I^{0}\right)}\mbox{, \ensuremath{\eta_{ij}^{c}=\frac{\partial h_{i}\left(p^{0},I^{0}\right)}{\partial p_{j}}\frac{p_{j}}{x_{i}\left(p^{0},I^{0}\right)}}, }\eta_{i}^{I}=\frac{\partial x_{i}\left(p^{0},I^{0}\right)}{\partial I^{0}}\frac{I^{0}}{x_{i}\left(p^{0},I^{0}\right)}
+\]
+}}{\footnotesize\par}
+\item Income effect increasing in budget share $s_{j}=\frac{p_{j}x_{j}\left(p^{0},I^{0}\right)}{I^{0}}$
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Slutsky Equation in action}
+\centering
+\includegraphics[scale=0.5]{aux/decom}
+\end{frame}
+
+\begin{frame}[plain]{Labor Supply}
+
+\begin{itemize}
+\item The agent has $T$ hours to allocate between market work and leisure
+$\ell$
+\item Hours of work are $h=T-\ell$ (not Hicksian demand!)
+\item Earnings ($wh$) + unearned income ($y$) are used to sustain consumption
+($x$):
+\[
+px=wh+y=w\left(T-\ell\right)+y
+\]
+\item Can be useful to rearrange as follows
+\[
+px+w\ell=\underbrace{wT+y}_{\mbox{full income}}
+\]
+\item Indirect utility
+\[
+v\left(p,w,y\right)=\max_{x,h}u\left(x,T-h\right)\mbox{ s.t. \ensuremath{px=wh+y}}
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Direct Solution Approach}
+
+\[
+L\left(x,h,\lambda;p,w,y\right)=u\left(x,T-h\right)-\lambda\cdot\left(px-wh-y\right)
+\]
+
+\begin{itemize}
+\item FOCs
+\begin{eqnarray*}
+L_{x} & = & u_{x}\left(x,T-h\right)-\lambda p=0\\
+L_{h} & = & -u_{\ell}\left(x,T-h\right)+\lambda w=0\\
+L_{\lambda} & = & -px+wh+y=0
+\end{eqnarray*}
+\item Tangency
+\[
+\frac{u_{\ell}\left(x,T-h\right)}{u_{x}\left(x,T-h\right)}=\frac{w}{p}
+\]
+\item Implicit solutions are
+\[
+\underbrace{h\left(p,w,y\right)}_{\mbox{labor supply}},\quad\underbrace{x\left(p,w,y\right)}_{\mbox{consumption}},\quad\underbrace{\lambda\left(p,w,y\right)}_{\mbox{Marg Utility}}
+\]
+\item Envelope them / Roy's identity: 
+\[
+v_{w}=\lambda h,\quad v_{y}=\lambda
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Indirect Solution Approach}
+
+\begin{itemize}
+\item ``Excess'' expenditure function measures how much non-labor income
+you need to achieve utility level $u$
+\[
+e\left(p,w,u\right)=\min px-wh\mbox{ s.t. \ensuremath{u\left(x,T-h\right)\geq u}}
+\]
+\item By Sheppard's lemma, compensated labor supply is derivative of expenditure
+fn
+\[
+h^{c}\left(p,w,u\right)=-\frac{\partial e\left(p,w,u\right)}{\partial w}
+\]
+\[
+\frac{\partial h^{c}\left(p,w,u\right)}{\partial w}=-\frac{\partial^{2}e\left(p,w,u\right)}{\partial w^{2}}>0
+\]
+\item Slutsky
+\[
+\frac{\partial h\left(p^{0},w^{0},y^{0}\right)}{\partial w}=\frac{\partial h^{c}\left(p^{0},w^{0},u^{0}\right)}{\partial w}+\frac{\partial h\left(p^{0},w^{0},y^{0}\right)}{\partial y}h\left(p^{0},w^{0},y^{0}\right)
+\]
+\end{itemize}
+\end{frame}
+
+
+\begin{frame}[plain]{Slutsky Equation in action / part 2}
+
+\includegraphics[scale=0.2]{aux/hicks2.pdf}
+\end{frame}
+
+\begin{frame}[plain]{Slutsky for LS}
+
+\begin{itemize}
+\item Elasticity form
+\[
+\epsilon=\epsilon^{c}+w^{0}\frac{\partial h}{\partial y}=\epsilon^{c}-(1-mpe)
+\]
+\item $mpe=p\frac{\partial x}{\partial y}\in\left[0,1\right]$ is ``marginal
+propensity to earn''
+
+\begin{itemize}
+\item If I give you a dollar how much of it will you spend on consumption
+goods? (vs leisure)
+\item $-\left(1-mpe\right)$ is change in total earnings when granted \$1
+of $y$
+\end{itemize}
+
+\pause{}
+\item Benchmarks (for prime age men): $\epsilon^{c}\approx0.1-0.3$, $\left(1-mpe\right)\approx0.1-0.2$
+implying $\epsilon\approx-0.1-0.2$.
+
+\begin{itemize}
+\item Larger elasticities for women
+\end{itemize}
+\end{itemize}
+\end{frame}
+
+\section{Econometrics of labor supply}
+\begin{frame}[plain]{What's wrong with this regression?}
+
+Suppose we have the structural equation
+\[
+h=\alpha\ln w+\beta y+Z\theta+\eta
+\]
+
+where $Z$ is a set of observed covariates and $\eta$ is a taste
+shock
+
+\pause{}
+
+Problems? Solutions?
+\end{frame}
+
+\begin{frame}[plain]{Heckman (1974, Ecta)}
+
+\begin{itemize}
+\item Women have utility fn $u\left(x,T-h\right)$ and budget $px=wh+y$
+\item Corner solution $\left(h=0,x=y\right)$ when $\frac{u_{\ell}\left(y,T\right)}{u_{x}\left(y,T\right)}>w$
+\item Suppose reservation (``shadow'') wage is:
+\[
+w_{i}^{\ast}=\frac{u_{\ell}\left(y,T\right)}{u_{x}\left(y,T\right)}=\beta h_{i}+x_{i}^{\prime}\gamma+\varepsilon_{i}
+\]
+\item The ``offered'' wage is:
+\[
+w_{i}=z_{i}^{\prime}b+u_{i}
+\]
+\item Distributional assumption:
+\[
+\left(\varepsilon_{i},u_{i}\right)|x_{i},z_{i}\sim N\left(0,\begin{array}{cc}
+\sigma_{\varepsilon}^{2} & \rho\\
+ & \sigma_{u}^{2}
+\end{array}\right)
+\]
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Accounting for selection}
+
+\begin{itemize}
+\item Work iff $w_{i}>w_{i}^{*}\Rightarrow x_{i}^{\prime}\gamma-z_{i}^{\prime}b<u_{i}-\varepsilon_{i}$ 
+\item Realized wage is:
+\[
+w_{i}=w_{i}^{*}1\left\{ h_{i}>0\right\} 
+\]
+\item Hours choice is:
+\[
+h_{i}=\max\left\{ 0,\frac{1}{\beta}\left(w_{i}^{\ast}-x_{i}^{\prime}\gamma-\varepsilon_{i}\right)\right\} 
+\]
+\item Likelihood function {\footnotesize\textit{
+\begin{eqnarray*}
+L_{i} & = & \left[\underbrace{f\left(h_{i},w_{i}|\varepsilon_{i}-u_{i}<z_{i}'b-x_{i}'\gamma\right)}_{\mbox{selected hours/wages}}\underbrace{P\left(\varepsilon_{i}-u_{i}<z_{i}'b-x_{i}'\gamma\right)}_{\mbox{prob of working}}\right]^{1\left\{ h_{i}>0\right\} }\\
+ &  & \times\left[\underbrace{P\left(\varepsilon_{i}-u_{i}>z_{i}'b-x_{i}'\gamma\right)}_{\mbox{prob of not working}}\right]^{1\left\{ h_{i}=0\right\} }
+\end{eqnarray*}
+}}{\footnotesize\par}
+\end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Discussion}
+
+\begin{itemize}
+\item Rather than treat non-participation as ``problem'', Heckman approach
+treats participation as phenomenon to be explained along with hours
+of work.
+
+\begin{itemize}
+\item Common set of preference parameters
+\end{itemize}
+\end{itemize}
+\bigskip{}
+
+\begin{itemize}
+\item Some drawbacks:
+
+\begin{itemize}
+\item Model implies many will work very few hours: ignores fixed costs of
+work
+\item Exclusion restriction: $z_{i}$ has experience while $x_{i}$ does
+not. Credible that experience doesn't shift preferences?
+\end{itemize}
+\bigskip{}
+
+\item Question: how related are intensive and extensive margin decisions?
+\end{itemize}
+\end{frame}
+\section{Empirical Evidence on Labor Supply}
+\subsection{Ashenfelter Doran and Schaller, 2010}
+\begin{frame}{Ashenfelter Doran and Schaller, 2010}
+    \begin{itemize}
+        \item Focus: Impact of two major fare increases for NYC taxi drivers in March 1996 and May 2004.
+        \item Data collected during taxi inspections (every 4 months, mean interval: 122 days).
+        \item Key Variables:
+        \begin{itemize}
+            \item Inspection provides information on $m$, miles driven.
+            \item Inspection also reveals information on total revenues $R$ observed in a given interval.
+            \item Their ``wage" is calculated as revenue per mile: defined as $\theta=R/m$ in the paper.
+            \item For a given level of congestion, traffic, etc, the earnings per hour that a taxi driven makes is just a multiplicative function of $a \theta$ $\rightarrow$ take logs and we're good!
+        \end{itemize}
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Data and Methodology
+\begin{frame}{Data and Methodology}
+    \begin{itemize}
+        \item Four periods of data around fare increase episodes:
+        \begin{itemize}
+            \item Pre-1996: March 1995 - February 1996
+            \item Post-1996: July 1996 - July 1997
+            \item Pre-2004: May 2003 - May 2004
+            \item Post-2004: September 2004 - September 2005
+        \end{itemize}
+        \item Balanced sample used: Taxi medallions with complete pre- and post-data.
+        \item Let the data talk!
+    \end{itemize}
+\end{frame}
+\begin{frame}[plain]
+\frametitle{First Increase}
+\centering
+\includegraphics[scale=0.3]{aux/ADS1.pdf}
+\end{frame}
+\begin{frame}[plain]
+\frametitle{Second Increase}
+\centering
+\includegraphics[scale=0.3]{aux/ADS2.pdf}
+\end{frame}
+
+% Slide 4: Econometric Model
+\begin{frame}{Econometric Model}
+    \begin{itemize}
+        \item Log-linear specification
+        \[
+        \log(m_{it}) = \alpha + \beta \log(\theta_{it}) + X_{it}\gamma + \varepsilon_{it}
+        \]
+        where:
+        \begin{itemize}
+            \item \(m_{it}\): Miles driven by cab \(i\) in the 4 months before inspection at time \(t\).
+            \item \(\theta_{it}\): Revenue per mile (proxy for wage).
+            \item \(X_{it}\): Fixed effects for inspection month, length of the retrospective period, medallion ownership.
+        \end{itemize}
+        \item The model controls for:
+        \begin{itemize}
+            \item Seasonal variations.
+            \item Fixed effects to account for cab owner-driver preference heterogeneity and permanent income effects.
+        \end{itemize}
+        \item What is missing in this labor supply specification?
+        \end{itemize}    
+\end{frame}
+
+% Slide 5: Instrumental Variables Strategy
+\begin{frame}{Instrumental Variables (IV) Strategy}
+    \begin{itemize}
+        \item IV approach used to estimate wage elasticity:
+        \begin{itemize}
+            \item Instrument: Dummy variable for post-fare increase periods.
+            \item First stage: Revenue per mile (wage) increased by $\approx$ 19
+        \% after fare increases (shown in Table 3 of the paper).
+        \end{itemize}
+        \item Reduced form results:
+        \begin{itemize}
+            \item Miles driven decreased by 2.39\% without fixed effects and by 4.23\% with fixed effects.
+        \end{itemize}
+        \item IV estimates:
+        \[
+        \beta = \frac{-0.0239}{0.19} = -0.13 \quad \text{(without fixed effects)}
+        \]
+        \[
+        \beta = \frac{-0.0423}{0.19} = -0.22 \quad \text{(with fixed effects)}
+        \]
+        \item Conclusion: Estimates of uncompensated labor supply elasticity are negative, between -0.13** and -0.22.
+    \end{itemize}
+\end{frame}
+
+% Slide 6: Interpretation and Discussion
+\begin{frame}{Interpretation and Discussion}
+    \begin{itemize}
+        \item Interpretation: A negative uncompensated elasticity suggests that drivers reduce miles driven as their wage increases.
+        \item Elasticity estimates align with other long-run evidence but are somewhat on the lower (more negative) side.
+        \item Key points of discussion:
+        \begin{itemize}
+            \item Why focus on cab drivers?
+            \item Can results generalize to other occupations or industries?
+            \end{itemize}
+            \end{itemize}
+\end{frame}
+\begin{frame}[plain]
+\centering
+\includegraphics[scale=0.27]{aux/hank.pdf}
+\end{frame}
+\begin{frame}[plain]
+\centering
+\includegraphics[scale=0.5]{aux/sydnee0.pdf}
+\end{frame}
+\begin{frame}[plain]
+\centering
+\includegraphics[scale=0.4]{aux/sydnee.pdf}
+\end{frame}
+\subsection{Evidence from Lotteries: Imbens Rubin and Sacerdote 2001; Cesarini, Lindqvist and Notowidigo Ostling, 2013}
+\begin{frame}{Overview: Imbens, Rubin, and Sacerdote (2001)}
+    \begin{itemize}
+        \item Study of the \underline{income effect} on labor supply using data from lottery winners in Massachusetts (1984-1988).
+        \item Data from Social Security earnings records pre- and post-win for a sample of $\approx$ 500 participants.
+        \item Winners vs. non-winners (small prize winners) comparison.
+        \item Lottery prizes paid out over 20 years; median prize $\approx$\$635,000.
+    \end{itemize}
+\end{frame}
+
+% Slide 3: Model and Methodology (IRS)
+\begin{frame}{Model and Methodology}
+    \begin{itemize}
+        \item Linear expenditure model** for post-win earnings:
+        \[
+        y_{it} = \alpha + \beta \lambda \frac{L_i}{20} + \varepsilon_{it}
+        \]
+        where:
+        \begin{itemize}
+            \item \(y_{it}\): Earnings of individual \(i\) at time \(t\).
+            \item \(L_i\): Lottery amount won by individual \(i\).
+            \item \(\lambda\): Annuitizing factor to adjust for the 20-year payout and time preference.
+        \end{itemize}
+        \item Imbens et al. estimate the mpe per dollar of lottery winnings: how much labor earnings are reduced for a dollar increase in non-labor income.
+        \item Specification includes quadratic terms for large prizes to account for skewed distribution in outcome (no graph provided unfortunately).
+    \end{itemize}
+\end{frame}
+
+% Slide 4: Key Findings (IRS)
+\begin{frame}{Key Findings: Imbens, Rubin, and Sacerdote (2001)}
+    \begin{itemize}
+        \item Mpe is approximately: -0.12.
+        \item Estimated income effect: For every \$1,000 of lottery winnings, earnings decrease by \$120 over the 20-year period.
+        \item No significant difference between younger and older workers or between men and women.
+      \end{itemize}
+      \end{frame}
+
+% Slide 5: Cesarini et al. (2013) - Overview
+\begin{frame}{Overview: Cesarini et al. (2013)}
+    \begin{itemize}
+        \item Study of income effects using data from Swedish lottery winners.
+        \item Large sample of lottery participants ``perfectly" matched to admin records.
+        \item Types of lotteries studied:
+        \begin{itemize}
+            \item Prize-linked savings (PLS) lotteries.
+            \item Kombi monthly subscription lottery.
+            \item Scratch-ticket lotteries (TV-Triss and Clover).
+        \end{itemize}
+        \item Estimate labor supply effects for both winners and their spouses.
+    \end{itemize}
+\end{frame}
+
+% Slide 6: Methodology (Cesarini et al. 2013)
+\begin{frame}{Methodology: Cesarini et al. (2013)}
+    \begin{itemize}
+        \item Equation to be estimated (setting $t$=0:
+        \[
+        y_{it} = \beta_t L_{i0} + Z_{it} \gamma_t + X_i \delta_t + \varepsilon_{it}
+        \]
+        where:
+        \begin{itemize}
+            \item \(y_{it}\): Labor earnings of individual \(i\) at time \(t\).
+            \item \(L_{i0}\): Lottery winnings (present value).
+            \item \(Z_{it}\): Pre-determined controls (e.g., previous earnings).
+            \item \(X_i\): Lottery fixed effects ensuring random assignment.
+        \end{itemize}
+        \item Question: should they control for marital status and spouse (contemporaneous) earnings?
+    \end{itemize}
+\end{frame}
+\begin{frame}[plain]{Event-Study Evidence}
+\centering
+\includegraphics[scale=0.4]{aux/cesarini_es.pdf}
+\end{frame}
+\begin{frame}[plain]{Event-Study Evidence}
+\centering
+\includegraphics[scale=0.45]{aux/more_Cesarini}
+\end{frame}
+\begin{frame}[plain]{Event-Study Evidence}
+\centering
+\includegraphics[scale=0.45]{aux/more_Cesarini2}
+\end{frame}
+
+
+
+% Slide 7: Key Findings (Cesarini et al.)
+\begin{frame}{Key Findings: Cesarini et al. (2013)}
+    \begin{itemize}
+        \item Each 100 krona of winnings reduces earnings by 1 krona).
+        \item Effect persists for up to 10 years post-win (not much in terms of dynamics).
+        \item Estimate of the mpe similar to that of IRS (2001)
+        \item Similar effects across different demographic groups (age, gender).
+        \item Question: what do you think is the sign and magnitude of the coefficient from a regression that looks at the \textit{spousal earnings}?        
+    \end{itemize}
+\end{frame}
+\begin{frame}[plain]{Family Labor Supply}
+\centering
+\includegraphics[scale=0.36]{aux/cesarini2}
+\end{frame}
+\section{Conclusive Remarks}
+\begin{frame}
+\frametitle{Summing Up and Current Frontier}
+\begin{itemize}
+    \item Labor Supply is at the core of several topics in economics, e.g. labor supply of welfare participants.
+    \medskip
+    \item Key assumption: hours are divisible. Given a wage, I can sort into that job and decide to work 34.58 hours. 
+    \medskip
+    \item Very unrealistic! Often the firm wants to have a saying in how many hours you should work...
+    \medskip
+    \item How to think about labor supply decisions if accounting for firms/labor demand? 
+    \medskip
+    \item Very complicated! There is an entire book (and career) devoted to this question: Pencavel (2015).
+    \medskip
+    \item Recent revival of this literature: Lachowska-Mas-Saggio-Woodbury (2024); Jarosch-Pilossoph-Swaminathan (2024). 
+\end{itemize}
+\end{frame}
+\begin{frame}[plain]
+\centering
+\includegraphics[scale=0.3]{aux/lewis}
+\end{frame}
+
+\end{document}

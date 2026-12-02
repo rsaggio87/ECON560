@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs}
+\setlength{\parskip}{4pt}
+\title{\vspace{-1.5cm}What ALM's data actually look like\\\large A synthetic illustration: 100 occupations, five task measures}
+\date{}
+\begin{document}\maketitle\vspace{-1cm}
+
+\section*{1. Five measures, five different scales}
+Each of the 100 occupations carries a score on five task variables. As in the DOT, they are
+\emph{not} on a common scale --- the units are different, the ranges are different, and the
+granularity is different. Raw means are employment-weighted.
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+ & raw scale & min & max & mean 1960 & mean 1970\\
+\midrule
+NRA (GED-MATH) & 1--6, integer   & 1.00 & 6.00 & 3.325 & 3.801\\
+NRI (DCP)      & 0--100, percent & 1.50 & 93.30 & 42.638 & 52.449\\
+RC (STS)       & 0--1, share     & 0.11 & 0.95 & 0.557 & 0.478\\
+RM (FINGDEX)   & 1--5, integer   & 1.00 & 5.00 & 3.064 & 2.687\\
+NRM (EYEHAND)  & 0--10, index    & 0.90 & 9.20 & 4.689 & 4.160\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ask the class: is NRI rising by 9.8 ``points'' a bigger change than RC falling by 0.08 ``points''?
+The question has no answer, because the units are incommensurable. That is the whole problem.
+
+\section*{2. Convert each score to its percentile in the 1960 distribution}
+Rank the occupations on each variable, weight by 1960 employment, and replace the score by the
+centile it occupies. Five occupations, raw on the left, percentile on the right:
+\begin{center}
+\begin{tabular}{lrrrrr@{\qquad}rrrrr}
+\toprule
+& \multicolumn{5}{c}{raw score} & \multicolumn{5}{c}{centile of 1960}\\
+\cmidrule(r){2-6}\cmidrule(l){7-11}
+occ & NRA & NRI & RC & RM & NRM & NRA & NRI & RC & RM & NRM\\
+\midrule
+OCC053 & 5 & 93.2 & 0.16 & 1 & 2.9 & 91.5 & 98.7 & 1.0 & 1.4 & 14.2\\
+OCC004 & 4 & 46.1 & 0.54 & 3 & 4.8 & 72.3 & 63.9 & 43.8 & 47.6 & 52.4\\
+OCC018 & 3 & 27.7 & 0.65 & 3 & 5.0 & 40.4 & 24.8 & 70.8 & 47.6 & 58.3\\
+OCC043 & 3 & 28.1 & 0.77 & 5 & 3.5 & 40.4 & 25.8 & 93.2 & 97.8 & 21.0\\
+OCC021 & 2 & 1.5  & 0.80 & 5 & 5.9 & 11.6 & 0.1  & 94.4 & 97.8 & 80.3\\
+\bottomrule
+\end{tabular}
+\end{center}
+OCC053 is a high-maths, high-planning, low-routine job; OCC021 the reverse. After the transform
+every column is on the same 0--100 ruler and the five can be plotted on one axis.
+
+\section*{3. 1960 is 50 for all five, by construction}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+ & mean centile 1960 & mean centile 1970 & change\\
+\midrule
+NRA & 50.0000 & 62.26 & $+12.26$\\
+NRI & 50.0000 & 63.53 & $+13.53$\\
+RC  & 50.0000 & 36.73 & $-13.27$\\
+RM  & 50.0000 & 38.40 & $-11.60$\\
+NRM & 50.0000 & 41.22 & $-8.78$\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is not a coincidence and not a finding. With weights $w_{i}$ summing to one and centiles
+assigned as $p_{i}=100\,(C_{i-1}+w_{i}/2)$, where $C_{i-1}$ is cumulative weight below $i$,
+\[
+\sum_{i}w_{i}p_{i}=100\Bigl[\sum_{i}w_{i}C_{i-1}+\tfrac{1}{2}\sum_{i}w_{i}^{2}\Bigr]
+=100\Bigl[\tfrac{1-\sum_{i}w_{i}^{2}}{2}+\tfrac{\sum_{i}w_{i}^{2}}{2}\Bigr]=50 .
+\]
+So every series must start at 50 in the base year, whatever the task. Only the \emph{changes}
+after 1960 carry information.
+
+\section*{4. What moved, and why}
+Nothing about any occupation's task content changed between 1960 and 1970 in this dataset --- the
+raw scores are frozen. Only the \emph{employment weights} moved, toward cognitive-intensive
+occupations. That alone produces the ALM pattern: non-routine analytic and interactive up by
+12--14 centiles, routine cognitive and routine manual down by 12--13, non-routine manual down by 9.
+This is exactly the extensive margin, and it is why ALM can measure it holding DOT 1977 task
+content fixed.
+
+\section*{Files}
+\texttt{alm\_synthetic.csv} --- 100 occupations, five raw scores, 1960 and 1970 employment shares.\\
+\texttt{alm\_percentiles.do} --- Stata: raw scales, the percentile transform, the two means.\\
+Ties take the mid-rank of their block, so the ordering inside a tied group is not arbitrary ---
+this matters for NRA and RM, which are coarse integer scales. Python and Stata agree to four
+decimals on every number above.
+
+\end{document}
